@@ -1,6 +1,5 @@
 ### [[Home]]
-<hr>
-<details>
+<details open>
 <summary><h3><a href="./Features/Features.md">Features</a></h3></summary>
 <ul>
     <li>[[Configuration]]</li>
@@ -11,7 +10,6 @@
     <li>[[Administration]]</li>
 </ul>
 </details>
-<hr>
 <details>
 <summary><h3><a href="./Compatibilities/Compatibilities.md">Compatibilities</a></h3></summary>
 <ul>
@@ -34,7 +32,6 @@
     <li>[[Wavey Capes]]</li>
 </ul>
 </details>
-<hr>
 <details>
 <summary><h3><a href="./Technology/Technical-Details.md">Technical Details</a></h3></summary>
 <ul>
