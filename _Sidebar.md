@@ -1,16 +1,17 @@
 ### [[Home]]
-
 ---
-
-### [[Features]]
-
-- [[Configuration]]
-- [[Combat Detection]]
-- [[Social Configuration]]
-- [[Advanced Settings]]
-- [[Multiplayer Sync]]
-- [[Administration]]
-
+<details>
+<summary><h3><a href="./Features/Features.md">Features</a></h3></summary>
+<ul>
+    <li>[[Configuration]]</li>
+    <li>[[Combat Detection]]</li>
+    <li>[[Social Configuration]]</li>
+    <li>[[Advanced Settings]]</li>
+    <li>[[Multiplayer Sync]]</li>
+    <li>[[Administration]]</li>
+</ul>
+</details>
+---
 <details>
 <summary><h3><a href="./Compatibilities/Compatibilities.md">Compatibilities</a></h3></summary>
 <ul>
@@ -33,9 +34,12 @@
     <li>[[Wavey Capes]]</li>
 </ul>
 </details>
-
-### [[Technical Details]]
-
-- [[Render Types]]
-- [[Render Pipeline]]
-- [[Scopes]]
+---
+<details>
+<summary><h3><a href="./Technology/Technical-Details.md">Technical Details</a></h3></summary>
+<ul>
+    <li>[[Render Types]]</li>
+    <li>[[Render Pipeline]]</li>
+    <li>[[Scopes]]</li>
+</ul>
+</details>
