@@ -1,5 +1,9 @@
 # Essential Mod Compat
 
+## Game and Compat Versions
+
+Does not apply here, since we have no custom code that is dependant on Essential being present. 
+
 ## Description
 
 Essential provided player skins were not rendered by default when armor was fully hidden by Armor Hider.
