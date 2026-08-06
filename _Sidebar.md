@@ -13,6 +13,8 @@
 
 <details><!-- Mod Compats-->
 <summary><h3><a href="./Compatibilities/Compatibilities.md">Compatibilities</a></h3></summary>
-- [[Essential Mod]]
-- [[Elytra Trims]]
+<ul>
+    <li>[[Essential Mod]]</li>
+    <li>[[Elytra Trims]]</li>
+</ul>
 </details>
