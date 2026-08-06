@@ -15,6 +15,6 @@
 
 <details><!-- Mod Compats-->
 <summary>Compatibilities</a></summary><!-- BLANK LINE BELOW --> 
-&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;&nbsp;[Essential](./Compatibilities/Essential-Mod.md)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;&nbsp;[[Essential Mod]]<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&ensp;&nbsp;[Elytra Trims](./Compatibilities/Elytra-Trims.md)<br>
 </details>
