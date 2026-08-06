@@ -1,6 +1,10 @@
 ### [[Home]]
 <details open>
-<summary><h3><a href="./Features/Features.md">Features</a></h3></summary>
+<summary>
+
+### [[Features]]
+
+</summary>
 <ul>
     <li>[[Configuration]]</li>
     <li>[[Combat Detection]]</li>
