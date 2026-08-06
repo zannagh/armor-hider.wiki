@@ -11,10 +11,31 @@
 - [[Multiplayer Sync]]
 - [[Administration]]
 
-<details><!-- Mod Compats-->
+<details>
 <summary><h3><a href="./Compatibilities/Compatibilities.md">Compatibilities</a></h3></summary>
 <ul>
-    <li>[[Essential Mod]]</li>
+    <li>[[Accessories]]</li>
+    <li>[[Armored Elytra]]</li>
     <li>[[Elytra Trims]]</li>
+    <li>[[EMF]]</li>
+    <li>[[Essential Mod]]</li>
+    <li>[[Fabric Resource Loader]]</li>
+    <li>[[Fantasy Armor]]</li>
+    <li>[[Female Gender Mod]]</li>
+    <li>[[Figura]]</li>
+    <li>[[First Person Model]]</li>
+    <li>[[Gecko Lib]]</li>
+    <li>[[Immersive Armors]]</li>
+    <li>[[Iris]]</li>
+    <li>[[Luck Perms]]</li>
+    <li>[[Mekanism]]</li>
+    <li>[[Syntra]]</li>
+    <li>[[Wavey Capes]]</li>
 </ul>
 </details>
+
+### [[Technical Details]]
+
+- [[Render Types]]
+- [[Render Pipeline]]
+- [[Scopes]]
