@@ -43,7 +43,7 @@
 <details>
 <summary>
 
-### [[Technology]]
+### [[Technical Details]]
 
 </summary>
 
