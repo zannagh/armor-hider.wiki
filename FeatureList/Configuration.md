@@ -3,6 +3,7 @@
 You can access Armor Hider's configuration screen either through the ingame UI (per default, it provides a "Zannagh's Armor Hider" button within the options screen - you can change this to be embedded into the Skin Customization Screen, see [[Advanced Settings]]) or through a dedicated keybind (by default 'J' key).
 
 ## Overview
+
 <p align="center">
 <img width="609" height="406" alt="image" src="https://github.com/user-attachments/assets/56d6fcce-3a31-4dcc-b974-0b7e302ea0a4" />
 </p>
@@ -57,7 +58,9 @@ Armor Hider offers 5 presets which you can use for quick-switching (also via a d
 
 ### Opacity Adjustments and Slot Configuration
 
+<p align="center">
 <img width="275" height="179" alt="image" src="https://github.com/user-attachments/assets/3eea309a-6eaf-4f9c-bb3f-dabe24f3288d" />
+</p>
 
 #### Item Handling
 
