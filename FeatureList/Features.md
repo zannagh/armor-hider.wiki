@@ -16,3 +16,7 @@ Armor Hider features a big selection of customization options to have your playe
 * [Adjustable player-configs](https://github.com/zannagh/armor-hider/wiki/Configuration#individual-player-configuration) allow you to choose (if the server allows) how other players are drawn - both generically applied or on a per-player basis
 * [Admin controls](https://github.com/zannagh/armor-hider/wiki/Advanced-Settings) for server operators
 * Adjustable behavior for [compatible mods](https://github.com/zannagh/armor-hider/wiki/Configuration#compatibilities), see the full compatibility list at [[Compatibilities]]
+
+<p align="center">
+![Demo](https://github.com/user-attachments/assets/8e1e345c-2eff-49d8-b7e5-2e15c5df2221)
+</p>
