@@ -57,11 +57,25 @@ Armor Hider offers 5 presets which you can use for quick-switching (also via a d
 
 ### Opacity Adjustments and Slot Configuration
 
-WIP
+<img width="275" height="179" alt="image" src="https://github.com/user-attachments/assets/3eea309a-6eaf-4f9c-bb3f-dabe24f3288d" />
+
+#### Item Handling
+
+<p align="center">
+<img width="378" height="185" alt="image" src="https://github.com/user-attachments/assets/826ab251-1b0f-4f15-b624-9da7bb2482b7" />
+</p>
+
+#### Shield Full Opacity on Blocking
+
+<p align="center">
+<img width="380" height="184" alt="image" src="https://github.com/user-attachments/assets/ba2c1ebf-b443-47c1-8843-e59269b5a5c0" />
+</p>
 
 ### Compatibilities
 
-WIP
+<p align="center">
+<img width="368" height="201" alt="image" src="https://github.com/user-attachments/assets/fbe14584-9ff5-43df-904e-c96df3be10f3" />
+</p>
 
 ### Other Settings
 
