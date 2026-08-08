@@ -11,7 +11,6 @@
 - [[Social Configuration]]
 - [[Advanced Settings]]
 - [[Multiplayer Sync]]
-- [[Administration]]
 
 </details>
 <details>
