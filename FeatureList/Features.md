@@ -18,5 +18,5 @@ Armor Hider features a big selection of customization options to have your playe
 * Adjustable behavior for [compatible mods](https://github.com/zannagh/armor-hider/wiki/Configuration#compatibilities), see the full compatibility list at [[Compatibilities]]
 
 <p align="center">
-<img alt="Demo" src="https://github.com/user-attachments/assets/8e1e345c-2eff-49d8-b7e5-2e15c5df2221)" />
+<img alt="Demo" src="https://github.com/user-attachments/assets/8e1e345c-2eff-49d8-b7e5-2e15c5df2221" />
 </p>
