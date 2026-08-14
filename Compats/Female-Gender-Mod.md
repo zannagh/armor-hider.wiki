@@ -16,4 +16,7 @@
 
 ## Known Issues
 
+### 1.21.1
+On NeoForge 1.21.1 (likely Fabric too but this has not been verified), the chest armor will not react to opacity values between 5% and 95% and instead render as if it were fully opaque.
+
 ## Technical Details
