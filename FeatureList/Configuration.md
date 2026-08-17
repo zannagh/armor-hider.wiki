@@ -84,8 +84,9 @@ Armor Hider offers 5 presets which you can use for quick-switching (also via a d
 
 #### Accessories
 
+<p align="center">
 <img height=200 alt="Accessory Settings" src="https://github.com/user-attachments/assets/3cebd173-0d03-4cf5-87bf-d71f52bb4ecd" />
-
+</p>
 
 ### Other Settings
 
