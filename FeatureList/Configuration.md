@@ -4,8 +4,8 @@ You can access Armor Hider's configuration screen either through the ingame UI (
 
 ## Overview
 
-<img float="left" height="300px" alt="Menu" src="https://github.com/user-attachments/assets/56d6fcce-3a31-4dcc-b974-0b7e302ea0a4" />
-<img float="right" height="300px" alt="In Game" src="https://github.com/user-attachments/assets/0171eacc-82a3-4397-b815-0c6f3d690d0f" />
+<img float="left" height="200px" alt="Menu" src="https://github.com/user-attachments/assets/56d6fcce-3a31-4dcc-b974-0b7e302ea0a4" />
+<img float="right" height="200px" alt="In Game" src="https://github.com/user-attachments/assets/0171eacc-82a3-4397-b815-0c6f3d690d0f" />
 
 As long as you are not in a game / world, Armor Hider's settings don't have a preview. Once you load into a world, it's accompanied by a live-preview of your player model using your settings.
 
