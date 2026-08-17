@@ -3,15 +3,15 @@
 
 Armor Hider uses its own render types to enable transparency on items/entities where vanilla doesn't.
 
-You can check the factory at `common/src/client/java/de/zannagh/armorhider/client/rendering/RenderTypeFactory.java` (useful for other modders who want to mixin to the resolution of RenderTypes).
+You can check the factory at `common/src/client/java/de/zannagh/armorhider/client/render/rendertype/RenderTypeFactory.java` (useful for other modders who want to mixin to the resolution of RenderTypes).
 
-You can check the actual render types themselves at `common/src/client/java/de/zannagh/armorhider/client/rendering/ArmorHiderRenderTypes.java`.
+You can check the actual render types themselves at `common/src/client/java/de/zannagh/armorhider/client/render/rendertype/ArmorHiderRenderTypes.java`.
 
 ## Render types provided
 
 - **translucentArmor** - armor layers with translucent blending and no depth write
 - **translucentEntity** - general entity rendering (shields, banners, skulls) with no depth write
-- **translucentArmorTrim** - armor trims using the `ARMOR_TRIMS_SHEET` atlas
+- **translucentArmorTrim** - armor trims using the `ARMOR_TRIMS_SHEET` atlas. On 26.3+ that atlas was removed (trims became per-material paletted textures), so this method returns `translucentItemSheet` as a dormant placeholder.
 - **translucentItemSheet** - block/item atlas items (e.g. cutout block items swapped to translucent)
 
 ## Version-specific implementations
@@ -20,18 +20,20 @@ The Minecraft render pipeline has changed significantly across versions, so `Arm
 
 | Version range     | Approach                                                                                                                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| < 1.21.4          | `CompositeState` with `COLOR_WRITE` mask to suppress depth writes. Class extends `RenderStateShard` to access protected shard fields.                                                                   |
-| 1.21.4            | Same`CompositeState` approach but with `TriState`-based `TextureStateShard` and dedicated `RENDERTYPE_ARMOR_TRANSLUCENT_SHADER`.                                                                      |
+| < 1.21.2          | `CompositeState` with `COLOR_WRITE` mask to suppress depth writes. Class extends `RenderStateShard` to access protected shard fields. Here `translucentEntity` is aliased to `translucentArmor`.        |
+| 1.21.2 – 1.21.4  | Same `CompositeState` approach but with `TriState`-based `TextureStateShard` and dedicated `RENDERTYPE_ARMOR_TRANSLUCENT_SHADER`.                                                                       |
 | 1.21.5 – 1.21.10 | `RenderPipeline.Snippet` cloning with `writeDepth = false`. Pipeline fields + `CompositeState` builder for render type creation.                                                                        |
 | 1.21.11+          | `RenderSetup` API with `RenderPipeline.Snippet` cloning. `DepthStencilState` replaces individual depth fields (>= 26.1-snapshot-10). `BindGroupLayout` replaces samplers/uniforms (>= 26.2-snapshot). |
 
+The `1.21.5+` branch has quite a few finer sub-branches beyond this as the `RenderPipeline.Snippet` constructor kept changing across the 26.x snapshots, and on 26.3+ the pipeline switched from the (removed) `ARMOR_TRANSLUCENT` base to `ENTITY_TRANSLUCENT` with the order-independent-transparency pipelines attached so pieces fade correctly under the "Improved Transparency" option. Four paths is a fair top-level summary, but the real branching is deeper.
+
 ## Access wideners
 
-Because `RenderType.create()` and `RenderType.CompositeState` are not public in vanilla Minecraft, the `multiloader-loom` convention plugin dynamically generates an access widener at build time (`build/generated/armor-hider.accesswidener`). The widener entries vary by version:
+Because `RenderType.create()` and `RenderType.CompositeState` are not public in vanilla Minecraft, the `multiloader-loom` convention plugin selects one of three checked-in access-widener files (`legacy`, `lts` or `current`, chosen by the `accesswidener.version` Gradle property) and copies it to `build/generated/armor-hider.accesswidener` at build time. The widener entries vary by version:
 
-- **< 1.21.5**: Widens `CompositeState` inner class and the 7-arg `create()` method.
-- **1.21.5 – 1.21.10**: Additionally widens the pipeline-based `create()` and all `CompositeStateBuilder` methods (which became protected in 1.21.5).
-- **>= 1.21.11**: Widens the `RenderSetup`-based `create(String, RenderSetup)` in the `rendertype` package.
+- **< 1.21.5** (`legacy`): Widens the `CompositeState` inner class and the 7-arg `create()` method.
+- **1.21.5 – 1.21.10** (`lts`): Additionally widens the pipeline-based `create()` and all `CompositeStateBuilder` methods (which became protected in 1.21.5).
+- **>= 1.21.11** (`current`): Widens the `RenderSetup`-based `create(String, RenderSetup)` in the `rendertype` package.
 
 The fabric module references the common module's access widener via the `multiloader-loom` convention plugin.
 

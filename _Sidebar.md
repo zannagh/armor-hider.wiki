@@ -22,6 +22,7 @@
 
 - [[Accessories]]
 - [[Armored Elytra]]
+- [[Deeper Darker]]
 - [[Elytra Trims]]
 - [[EMF]]
 - [[Essential Mod]]
@@ -35,7 +36,9 @@
 - [[Iris]]
 - [[Luck Perms]]
 - [[Mekanism]]
+- [[Resource Packs]]
 - [[Syntra]]
+- [[Uranus]]
 - [[Wavey Capes]]
 
 </details>
@@ -46,8 +49,10 @@
 
 </summary>
 
-- [[Render Types]]
 - [[Render Pipeline]]
+- [[Render Types]]
 - [[Scopes]]
+- [[Packets]]
+- [[Api Overview]]
 
 </details>

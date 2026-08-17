@@ -2,6 +2,8 @@
 
 With combat detection enabled, your armor automatically becomes visible when you take or deal damage.
 
+At the moment combat is detected, the armor snaps to fully opaque and then fades linearly back to your configured opacity over the next 10 seconds. Any fresh combat event resets that window, so as long as you keep fighting your armor stays visible. This works even if a slot is set to 0% opacity - it un-hides for the duration of combat and hides again once the window runs out.
+
 **Enabled Combat Detection**
 ![CombatDetection](https://github.com/user-attachments/assets/00f191e3-3997-4b83-ac41-7c169aae9d52)
 

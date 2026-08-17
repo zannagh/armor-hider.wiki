@@ -45,6 +45,24 @@ This page covers the accessory-slot mods Armor Hider integrates with: Accessorie
 
 ## Description
 
+Accessories, Curios and Trinkets all add extra equipment slots for cosmetic and functional items (rings, necklaces, backpacks and so on). Armor Hider can hide items worn in those slots along with your armor.
+
+Because these frameworks don't expose a per-render opacity the way armor does, accessories can only be fully hidden, not faded. Hiding is controlled per slot: when an accessory mod is loaded, each equipment row on the main screen gains an "affect accessories" toggle, and there's a master toggle in the Compatibilities section. The per-slot toggles are on by default, the master is off by default, so nothing hides until you turn it on. Accessory slots are mapped onto Armor Hider's slots (a hat maps to the helmet row, a necklace to the chest row, a belt to the legs row, boots to the boots row).
+
+Artifacts is covered through the Accessories and Curios frameworks it renders on, so it has no separate handling of its own.
+
 ## Known Issues
 
+An elytra worn through the Accessories glider slot is handled as a normal elytra, not as an accessory, so it follows your elytra opacity rather than the accessory toggles.
+
 ## Technical Details
+
+The provider-agnostic decision lives in `AccessoryHidingCompat`, which resolves each framework's slot-type string and asks `AhRenderManagementApi.shouldHideAccessory(slotType, carrier)`. The slot type is read reflectively via a small cached resolver (`ReflectiveChain`), because these frameworks' types aren't on Armor Hider's compile classpath. The chain of accessor methods is resolved once per receiver class and cached, so the per-frame render path only pays a cached reflective call.
+
+Each framework then has its own pseudo mixin that wraps the per-accessory render call and skips it when the decision says hide:
+
+* **Curios** wraps `ICurioRenderer.render` (NeoForge). This also covers Artifacts on NeoForge, since Artifacts renders through Curios there.
+* **Trinkets** wraps `TrinketRenderer.render` (Fabric).
+* **Accessories** wraps `AccessoryRenderer.render`.
+
+Each of these handles several rendering "eras" across Minecraft versions (direct-entity, render-state, slot-path and the newer submit API), selected by the version preprocessor, with descriptor-less injection targets so nothing needs remapping.

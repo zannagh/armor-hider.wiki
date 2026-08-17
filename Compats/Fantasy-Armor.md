@@ -14,8 +14,14 @@
 
 ## Description
 
+Fantasy Armor draws its custom chest armor through GeckoLib. When Armor Hider hides or modifies the chest, the player's arms could be left invisible as a side effect. This compat forces the arms back on so they don't disappear.
+
+Because Fantasy Armor renders through GeckoLib, this compat only takes effect when [[Gecko Lib]] is present as well.
+
 ## Known Issues
 
 None
 
 ## Technical Details
+
+`FantasyArmorCompat` sets the player model's left and right arm and sleeve parts visible again whenever the chest slot is being modified, and resets them afterwards. The compat is gated so that it only activates when both Fantasy Armor and GeckoLib are detected.

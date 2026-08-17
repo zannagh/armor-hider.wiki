@@ -14,8 +14,16 @@
 
 ## Description
 
+Female Gender Mod (Wildfire's) draws breast armor as a separate layer from the vanilla chestplate. This compat applies chest hiding, opacity and glint control to that breast armor, along with its armor trims, so it fades and hides together with the rest of the chest slot rather than staying behind.
+
+It also handles a subtle physics detail: when the chest is fully hidden, the breast physics would normally still be damped as if a rigid plate were worn, so the compat forces the mod's own "armor physics override" on in that case, letting the jiggle behave as if unarmored.
+
 ## Known Issues
 
 None
 
 ## Technical Details
+
+A pseudo mixin on `GenderArmorLayer` (called `GenderLayer` on pre-1.21 versions) injects the breast-armor and armor-trim renders to enter and exit the scope and cancel on hide, wraps the opaque-color call to apply transparency, and swaps the cutout and trim render types to translucent. On current versions it also routes the worn item through the [[Armored Elytra]] compat so an armored elytra still draws breast armor.
+
+A separate physics mixin forces the mod's armor-physics override on when the chest is fully hidden. Older monolithic layer versions are handled by a legacy mixin that wraps the chest item lookup to return empty when hidden (so the breast body is drawn but the inline breast armor is skipped, without a partial fade on that build). Which set of mixins compiles is chosen by the build depending on the mod's API generation.

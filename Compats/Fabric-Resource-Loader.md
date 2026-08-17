@@ -20,4 +20,8 @@ The compatibility tests whether Fabric resource loader is present and if not, ma
 
 ## Known Issues
 
+None
+
 ## Technical Details
+
+When `fabric-resource-loader-v0` is absent, a client mixin appends an `ArmorHiderModPackSource` to the pack repository's list of sources (before it's made immutable). That source mounts the mod jar's `assets` directory as a forced, top-priority built-in pack, `armor-hider:builtin`, so the GUI sprites load. When Fabric API's resource loader is present, this is a no-op, since the loader already mounts mod jars as resource packs.

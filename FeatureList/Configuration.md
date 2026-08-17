@@ -1,6 +1,6 @@
 # Configuration and Customization
 
-You can access Armor Hider's configuration screen either through the ingame UI (per default, it provides a "Zannagh's Armor Hider" button within the options screen - you can change this to be embedded into the Skin Customization Screen, see [[Advanced Settings]]) or through a dedicated keybind (by default 'J' key).
+You can access Armor Hider's configuration screen either through the ingame UI (per default, it provides a "Zannagh's Armor Hider" button within the options screen - you can change this to be embedded into the Skin Customization Screen instead, or hide the menu entry entirely so the screen is only reachable via the keybind, see [[Advanced Settings]]) or through a dedicated keybind (by default 'J' key).
 
 ## Overview
 
@@ -55,7 +55,9 @@ For more information about this, see [[Social Configuration]]
 
 ### Presets
 
-Armor Hider offers 5 presets which you can use for quick-switching (also see [keybinds](#preset-keybinds)). When you set a preset to active and then adjust your settings, the preset will be updated immediately. Click the active preset to disable it.
+Armor Hider offers 5 presets which you can use for quick-switching (also see [keybinds](#preset-keybinds)). Clicking an empty preset slot saves your current settings into it and makes it active. When you set a preset to active and then adjust your settings, the preset will be updated immediately. Click the active preset to disable it.
+
+On first launch the five presets come pre-seeded with uniform opacities of 0%, 20%, 40%, 60% and 80%, so preset 1 is fully hidden and preset 5 is mostly visible. You can overwrite any of them at any time.
 
 ### Opacity Adjustments and Slot Configuration
 
@@ -111,10 +113,10 @@ See [[Advanced Settings]] for details on how to use the 'Other Settings'.
 
 Armor Hider's keybinds are found in 'Controls', where all other keybinds are specified as well.
 
-By default, Armor Hider binds 'J' to open the settings screen (no matter which location you chose in [Other Settings](#other-settings)) and 'K' to toggle armor hider on and off while you're in a world. The preset keybind defaults to no keybind.
+By default, Armor Hider binds 'J' to open the settings screen (no matter which location you chose in [Other Settings](#other-settings)) and 'K' to toggle armor hider on and off while you're in a world. The 'K' toggle is a temporary, session-only switch - it flips Armor Hider off until you disconnect or restart, and it does not touch your saved "Disable Armor Hider features" setting. The preset keybind defaults to Left Alt.
 
 <img width="611" height="978" alt="image" src="https://github.com/user-attachments/assets/f21525e3-b6f9-4375-a3c1-018f9c49a1f3" />
 
 #### Preset Keybinds
 
-You can bind the preset keybind to any button of your liking, for example '.'. After doing so, when you're in a world and press '.' and one of the number keys 1-5, Armor Hider will quick-load the preset.
+The preset keybind works as a hold-modifier rather than a single press. Hold it down (Left Alt by default, or whatever you rebind it to) and, while it's held, press one of your hotbar keys 1 to 5 to quick-load the matching preset. Pressing the preset key on its own does nothing, and loading an empty slot does nothing either.

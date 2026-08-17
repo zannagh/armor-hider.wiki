@@ -14,8 +14,16 @@
 
 ## Description
 
+GeckoLib is an animation library that a lot of mods use to draw custom armor. That armor is rendered through GeckoLib's own renderer rather than the vanilla armor layer, so without this compat Armor Hider wouldn't be able to touch it. With the compat, GeckoLib armor obeys hiding, opacity and glint control just like vanilla armor.
+
+GeckoLib is also the backing library for [[Fantasy Armor]], which is why that compat only takes effect when GeckoLib is present too.
+
 ## Known Issues
 
 None
 
 ## Technical Details
+
+The work happens in a pseudo mixin on GeckoLib's `GeoArmorRenderer` (the class moved package in newer GeckoLib versions, which the preprocessor accounts for). On current versions it injects the per-piece render and delegates to `AhGeckoLibRenderer`, which enters the armor-piece scope and applies transparency by mutating GeckoLib's per-slot render-color data ticket, pushing and popping the original color on a per-player stack. It also swaps in the translucent armor render type when a piece is faded. Older versions use shadowed fields for the current slot, stack and entity, modify the render color variable directly, and wrap `hasFoil()` for the glint toggle.
+
+`AhGeckoLibRenderer` registers against the `ALL` scope, so it's consulted as a fallback for any slot GeckoLib draws. It's also the reference implementation for the render interception API, see [[Api Overview]].

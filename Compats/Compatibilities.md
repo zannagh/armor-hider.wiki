@@ -98,8 +98,8 @@ Sources: [GitHub (Accessories)](https://github.com/wisp-forest/accessories) · [
 
 Added in 0.10.10, see: [[Syntra]]
 
-Modrinth Page:
-Sources:
+Modrinth Page: [Sinytra Connector](https://modrinth.com/mod/sinytra-connector)
+Sources: [GitHub](https://github.com/Sinytra/Connector)
 
 ## First Person Model
 
@@ -121,6 +121,19 @@ Added in 0.12.9, see: [[Armored Elytra]]
 
 Modrinth Page: [Armored Elytra](https://modrinth.com/mod/elytra-armor)
 Sources: [GitHub](https://github.com/DorkixAzIgazi/armored-elytra)
+
+## Deeper Darker
+
+See: [[Deeper Darker]]
+
+Modrinth Page: [Deeper and Darker](https://modrinth.com/mod/deeperdarker)
+Sources: [GitHub](https://github.com/KyaniteMods/DeeperAndDarker)
+
+## Uranus
+
+See: [[Uranus]]
+
+Modrinth Page: [Uranus](https://modrinth.com/mod/uranus)
 
 ## Resource Packs
 
