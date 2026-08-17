@@ -17,4 +17,8 @@
 
 ## Known Issues
 
+When Elytra Trims is installed, the elytra can currently not be rendered semi-transparent. Instead, Armor Hider will fully hide the Elytra when the opacity is set to 0%, but otherwise not interfere with it.
+
+This is due to the elytra otherwise rendering with visual artifacts (solid blue trims, ...).
+
 ## Technical Details

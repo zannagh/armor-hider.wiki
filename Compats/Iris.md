@@ -16,4 +16,6 @@
 
 ## Known Issues
 
+On 26.2, the player model tends to go transparent when it's between the camera and bright light sources or other translucent bodies (like an ocean or a lake). Armor Hider does its best effort to fulfil what's needed for this issue, but this is a known problem on Iris for the time being - see [#3105](https://github.com/IrisShaders/Iris/issues/3105)
+
 ## Technical Details

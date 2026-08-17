@@ -14,6 +14,10 @@
 
 ## Description
 
+This is purely a development compatibility. If Fabric API is not present, the mod's assets will not be loaded into the game's resources, leading to missing icons.
+
+The compatibility tests whether Fabric resource loader is present and if not, manually loads the mod assets into the game.
+
 ## Known Issues
 
 ## Technical Details

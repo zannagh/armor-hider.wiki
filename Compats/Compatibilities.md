@@ -121,3 +121,7 @@ Added in 0.12.9, see: [[Armored Elytra]]
 
 Modrinth Page: [Armored Elytra](https://modrinth.com/mod/elytra-armor)
 Sources: [GitHub](https://github.com/DorkixAzIgazi/armored-elytra)
+
+## Resource Packs
+
+See [[Resource Packs]].
