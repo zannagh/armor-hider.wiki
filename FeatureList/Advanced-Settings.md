@@ -6,6 +6,10 @@ Advanced Settings are accessible through 'Other Settings' on Armor Hider's confi
 <img width="545" height="642" alt="image" src="https://github.com/user-attachments/assets/7331eccc-d0c7-47ce-9bfa-f6f1fc604f38" />
 </p>
 
+## Administration
+
+//TODO: Administrative Settings.
+
 ## Iris Compatibility
 
 <p align="center">
