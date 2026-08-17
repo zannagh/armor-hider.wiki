@@ -92,4 +92,7 @@ Armor Hider offers 5 presets which you can use for quick-switching (also via a d
 
 See [[Advanced Settings]] for details on how to use the 'Other Settings'.
 
+### Keybinds
+
+<img width="611" height="978" alt="image" src="https://github.com/user-attachments/assets/f21525e3-b6f9-4375-a3c1-018f9c49a1f3" />
 
