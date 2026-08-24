@@ -54,5 +54,7 @@
 - [[Scopes]]
 - [[Packets]]
 - [[Api Overview]]
+- [[Depending On Armor Hider]]
+- [[Using The Render Api]]
 
 </details>

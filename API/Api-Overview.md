@@ -74,6 +74,20 @@ boolean isPlayerConsideredInCombat(String playerDisplayName);
 
 On the client there's a static convenience facade, `AhCombatApi`, which the mod's own damage mixins use. `AhCombatApi.handleCombat(damageSource, victim)` registers combat locally for both the victim and the attacker (when either is a player who opted into detection) and broadcasts a `CombatLogEventPacket` to the server. See [[Packets]] for how that propagates.
 
+## Render rules
+
+Since `0.13.0` there's a shortcut for the most common integration by far: hiding, fading or de-glinting equipment on your own condition. `ArmorHiderRenderApi` takes a predicate and does the rest, with no mixin and no `AhRenderer` involved.
+
+```java
+AhRenderRule rule = ArmorHiderRenderApi.hideArmorWhen(EquipmentSlot.HEAD, Player::isSleeping);
+// ...
+rule.unregister();
+```
+
+It covers armor slots, elytra wings and the off-hand, with priority and owner-tagged bulk teardown available through a builder. The surface is marked `@ApiStatus.Experimental` for now. See [[Using The Render Api]] for the methods, the precedence rules and the limits.
+
+Reach for the render interception below instead when Armor Hider can't get at the thing you want to modify at all - a custom armor renderer, a modded cosmetic layer, your own render types.
+
 ## Render interception
 
 This is the client-side extension point that the mod's own compat renderers are built on. If you want Armor Hider to hide or fade equipment that it doesn't know how to reach on its own (a custom armor renderer, a modded cosmetic layer), this is where you hook in.
@@ -185,6 +199,8 @@ For the mixin-gating side of the same system, see [[Technical Details]].
 | `ArmorHiderCombatManagementApi` | common | `getInstance().getCombatManagement()` | call |
 | `ArmorHiderCombatEventConsumer` | common | implement + register | implement |
 | `AhCombatApi` | client | static methods | call |
+| `ArmorHiderRenderApi` | client | static `hide…When(...)` / `rule(...)` | call (register render rules) |
+| `AhRenderRule` / `AhHideContext` | client | returned by / passed to rule registrations | call |
 | `AhRenderInterceptionRegistryApi` | client | static `register(...)` | call (register renderers) |
 | `AhRenderer` | client | extend `AbstractArmorHiderRenderer` | implement |
 | `AhRenderManagementApi` | client | static read methods | call (reads only) |
