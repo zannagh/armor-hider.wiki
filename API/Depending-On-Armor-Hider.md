@@ -12,7 +12,7 @@ Artifacts follow one scheme on both routes:
 | -------- | ------------------------------------------------------------------------- |
 | Group    | `de.zannagh.armorhider`                                                 |
 | Artifact | `armor-hider-fabric`, `armor-hider-neoforge` or `armor-hider-paper` |
-| Version  | `<semVer>+<display version>`, e.g. `0.12.19+mc-1.21.5-8`              |
+| Version  | `<semVer>+<display version>`, e.g. `0.13.0+mc-1.21.5-8`              |
 
 The display-version suffix is the Minecraft group the jar was built for. **The artifact must match the Minecraft version you are building against.** 
 
@@ -28,7 +28,7 @@ Picking the wrong one resolves cleanly and then fails later, at compile or link 
 
 This is the route for released versions and the one you want in a normal `build.gradle.kts`. Modrinth serves every published version out of its own maven, so no extra hosting is involved.
 
-The coordinate is `maven.modrinth:zannaghs-armor-hider:<version>`, where `<version>` is a Modrinth version number (or version id). Version numbers are prefixed by loader, so they are unambiguous: `fab-mc-…` for Fabric, `neo-mc-…` for NeoForge, `ppr-…` for the Paper plugin.
+The coordinate is `maven.modrinth:zannaghs-armor-hider:<version>`, where `<version>` is a Modrinth version number (or version id). Version numbers are prefixed by loader, so they are unambiguous: `fab-mc-…` for Fabric, `neo-mc-…` for NeoForge, `ppr-…` for the Paper plugin. The semver tail is the API version: the render-rule API (`ArmorHiderRenderApi`, `AhRenderRule`) exists only from `0.13.0` onward, so pin a `…-0.13.0` (or newer) version if you use it, or its classes will not resolve. The examples below use `0.13.0`; check the [Modrinth versions page](https://modrinth.com/mod/zannaghs-armor-hider/versions) for the newest matching your Minecraft version.
 
 ### Fabric
 
@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    modImplementation("maven.modrinth:zannaghs-armor-hider:fab-mc-1.21.5-8-0.12.19")
+    modImplementation("maven.modrinth:zannaghs-armor-hider:fab-mc-1.21.5-8-0.13.0")
 }
 ```
 
@@ -63,14 +63,16 @@ repositories {
 }
 
 dependencies {
-    implementation("maven.modrinth:zannaghs-armor-hider:neo-mc-1.21.5-8-0.12.19")
-    additionalRuntimeClasspath("maven.modrinth:zannaghs-armor-hider:neo-mc-1.21.5-8-0.12.19")
+    implementation("maven.modrinth:zannaghs-armor-hider:neo-mc-1.21.5-8-0.13.0")
+
+    // Dev-runtime only — see the note below. Only uncomment on ModDevGradle 2.x:
+    // additionalRuntimeClasspath("maven.modrinth:zannaghs-armor-hider:neo-mc-1.21.5-8-0.13.0")
 }
 ```
 
-The compile side is straightforward: the NeoForge jar is already in the official namespace, so a plain `implementation` is all you need and no remapping happens.
+The compile side is straightforward: the NeoForge jar is already in the official namespace, so a plain `implementation` is all you need and no remapping happens. That single line is enough to resolve the API classes and compile against them.
 
-> **Unverified:** the `additionalRuntimeClasspath` line is the documented ModDevGradle 2.x way to get a mod onto the dev-run classpath, but it has not been checked here against an actually launched NeoForge dev client. Without something equivalent, your mod will compile but Armor Hider will not be loaded when you hit `runClient`. If it does not take effect for you, copying the jar into your run directory's `mods` folder is the reliable fallback.
+> **Dev runtime is separate, and finicky.** `implementation` puts Armor Hider on your compile classpath but does *not* load it when you hit `runClient`. `additionalRuntimeClasspath` is the documented ModDevGradle **2.x** way to add it — but it is not a configuration on older ModDevGradle, where referencing it fails the build outright with an "additionalRuntimeClasspath not found" error. It has also not been verified here against an actually launched NeoForge dev client. So it is left commented out above: uncomment it only if you are on ModDevGradle 2.x. The reliable fallback that works on any setup is to copy the mod jar into your run directory's `mods` folder.
 
 ## Route B: mavenLocal
 
